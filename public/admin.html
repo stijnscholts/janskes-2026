@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Overzicht inschrijvingen — barbecue</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="wrap admin-wrap">
+      <header>
+        <h1>Overzicht inschrijvingen</h1>
+        <p>Alleen voor de organisatie. Voer het admin-wachtwoord in.</p>
+      </header>
+
+      <section class="card" id="login-card">
+        <div class="field">
+          <label for="admin-key">Admin-wachtwoord</label>
+          <input type="password" id="admin-key" autocomplete="current-password" />
+          <p class="hint">Dit is de waarde van <code>ADMIN_SECRET</code> op de server.</p>
+        </div>
+        <button type="button" class="btn" id="login-btn">Tonen</button>
+      </section>
+
+      <div id="admin-feedback" class="message hidden" role="alert"></div>
+
+      <section class="card hidden" id="stats-card">
+        <h2>Samenvatting vlees</h2>
+        <div class="stats" id="stats"></div>
+        <ul id="vlees-lijst"></ul>
+      </section>
+
+      <section class="card hidden" id="table-card">
+        <h2>Alle gezinnen</h2>
+        <div style="overflow-x: auto">
+          <table>
+            <thead>
+              <tr>
+                <th>Gezin</th>
+                <th>Personen</th>
+                <th>Details</th>
+                <th>Opmerkingen</th>
+              </tr>
+            </thead>
+            <tbody id="tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer style="margin-top: 2rem">
+        <p><a href="/">← Terug naar inschrijving</a></p>
+      </footer>
+    </div>
+    <script src="/confetti.js"></script>
+    <script src="/admin.js"></script>
+  </body>
+</html>

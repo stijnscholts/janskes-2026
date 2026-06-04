@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Inschrijving janskesfeest</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <h1 class="site-title">Janskesfeest</h1>
+        <p>
+          Schrijf je gezin in.<br /> Volwassenen kiezen drie stukken vlees, kinderen (-12 j) twee.
+          <br />Vegetarisch kan per persoon.
+        </p>
+      </header>
+
+      <div id="feedback" class="message hidden" role="alert"></div>
+
+      <form id="inschrijf-form" novalidate>
+        <section class="card">
+          <h2>Je gezin</h2>
+          <div class="field">
+            <label for="gezin">Naam van het gezin</label>
+            <input
+              type="text"
+              id="gezin"
+              name="gezin"
+              required
+              maxlength="120"
+              placeholder="bv. Jans"
+              autocomplete="family-name"
+            />
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label for="volwassenen">Aantal volwassenen</label>
+              <input
+                type="number"
+                id="volwassenen"
+                name="volwassenen"
+                min="0"
+                max="20"
+                value="2"
+                required
+              />
+            </div>
+            <div class="field">
+              <label for="kinderen">Aantal kinderen (-12 j)</label>
+              <input
+                type="number"
+                id="kinderen"
+                name="kinderen"
+                min="0"
+                max="20"
+                value="0"
+                required
+              />
+            </div>
+          </div>
+          <p class="hint">Minstens 1 persoon totaal (max. 30).</p>
+        </section>
+
+        <section class="card" id="personen-section">
+          <h2>Per persoon</h2>
+          <p class="hint" style="margin-top: 0">
+            Pas eerst de aantallen aan; daarna vul je hieronder iedereen in.
+          </p>
+          <div id="personen-container"></div>
+        </section>
+
+        <section class="card">
+          <h2>Extra</h2>
+          <div class="field">
+            <label for="opmerkingen">Opmerkingen voor de organisatie</label>
+            <textarea
+              id="opmerkingen"
+              name="opmerkingen"
+              maxlength="500"
+              placeholder="Allergieën, tijdstip van aankomst, een compliment,…"
+            ></textarea>
+          </div>
+        </section>
+
+        <button type="submit" id="submit-btn">Inschrijving versturen</button>
+      </form>
+
+      <footer style="margin-top: 2rem">
+        <p>Organisatie: <a href="/admin.html">overzicht inschrijvingen</a></p>
+      </footer>
+    </div>
+
+    <div
+      id="success-modal"
+      class="success-modal hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="success-modal-title"
+      aria-hidden="true"
+    >
+      <div class="success-modal__backdrop" data-close-modal></div>
+      <div class="success-modal__panel">
+        <div class="festive-scene" aria-hidden="true">
+          <div class="festive-confetti" aria-hidden="true"></div>
+          <div class="festive-sky"></div>
+          <div class="festive-sun"></div>
+          <div class="festive-bunting">
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span>
+          </div>
+          <div class="festive-grass"></div>
+          <div class="festive-smoke">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="festive-grill">
+            <div class="festive-grill__lid"></div>
+            <div class="festive-grill__body"></div>
+            <div class="festive-grill__legs"></div>
+            <div class="festive-flames">
+              <span></span><span></span><span></span>
+            </div>
+          </div>
+          <div class="festive-plate festive-plate--left"></div>
+          <div class="festive-plate festive-plate--right"></div>
+          <div class="festive-guest festive-guest--left">🎉</div>
+          <div class="festive-guest festive-guest--right">🍖</div>
+        </div>
+        <h2 id="success-modal-title">Inschrijving gelukt!</h2>
+        <p id="success-modal-message" class="success-modal__text"></p>
+        <button type="button" class="btn success-modal__btn" id="success-modal-close">
+          Tot 27 juni!
+        </button>
+      </div>
+    </div>
+
+    <script src="/confetti.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>
