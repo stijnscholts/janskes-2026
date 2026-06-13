@@ -34,6 +34,39 @@ function formatVleesTelling(telling) {
     .join(", ");
 }
 
+function getAdminKey() {
+  return adminKeyInput.value.trim() || sessionStorage.getItem(STORAGE_KEY) || "";
+}
+
+async function deleteInschrijving(id, gezin) {
+  const key = getAdminKey();
+  if (!key) {
+    showFeedback("Vul het admin-wachtwoord in.", "error");
+    return;
+  }
+
+  const ok = window.confirm(
+    `Inschrijving van "${gezin}" definitief verwijderen?`
+  );
+  if (!ok) return;
+
+  try {
+    const res = await fetch(`/api/admin/inschrijvingen/${encodeURIComponent(id)}`, {
+      method: "DELETE",
+      headers: { "x-admin-key": key },
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      showFeedback(data.error || "Verwijderen mislukt.", "error");
+      return;
+    }
+    await loadAdmin();
+    showFeedback(data.message || "Inschrijving verwijderd.", "success");
+  } catch {
+    showFeedback("Verwijderen mislukt.", "error");
+  }
+}
+
 async function loadAdmin() {
   const key = adminKeyInput.value.trim();
   if (!key) {
@@ -87,6 +120,11 @@ async function loadAdmin() {
         <td>${row.volwassenen} volw.<br>${row.kinderen} kind (-12 j)</td>
         <td>${formatPersonen(row.personen)}</td>
         <td>${escapeHtml(row.opmerkingen || "—")}</td>
+        <td>
+          <button type="button" class="btn btn-small btn-danger delete-row" data-id="${escapeAttr(row.id)}" data-gezin="${escapeAttr(row.gezin)}">
+            Verwijderen
+          </button>
+        </td>
       `;
       tbody.appendChild(tr);
     }
@@ -106,7 +144,17 @@ function escapeHtml(str) {
     .replace(/"/g, "&quot;");
 }
 
+function escapeAttr(str) {
+  return escapeHtml(str);
+}
+
 loginBtn.addEventListener("click", loadAdmin);
+
+tbody.addEventListener("click", (e) => {
+  const btn = e.target.closest(".delete-row");
+  if (!btn) return;
+  deleteInschrijving(btn.dataset.id, btn.dataset.gezin);
+});
 
 const saved = sessionStorage.getItem(STORAGE_KEY);
 if (saved) {

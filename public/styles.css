@@ -310,6 +310,20 @@ button[type="submit"]:hover:not(:disabled),
   background: var(--accent-dark);
 }
 
+.btn-small {
+  width: auto;
+  padding: 0.4rem 0.65rem;
+  font-size: 0.85rem;
+}
+
+.btn-danger {
+  background: var(--error);
+}
+
+.btn-danger:hover {
+  background: #8f1a12;
+}
+
 button[type="submit"]:disabled {
   opacity: 0.55;
   cursor: not-allowed;

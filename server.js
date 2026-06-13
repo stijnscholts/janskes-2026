@@ -246,6 +246,27 @@ app.get("/api/admin/inschrijvingen", requireAdmin, (_req, res) => {
   res.json({ ok: true, count: list.length, inschrijvingen: list });
 });
 
+app.delete("/api/admin/inschrijvingen/:id", requireAdmin, (req, res) => {
+  const id = String(req.params.id || "").trim();
+  if (!id) {
+    return res.status(400).json({ ok: false, error: "Ongeldige inschrijving." });
+  }
+
+  const list = readInschrijvingen();
+  const index = list.findIndex((entry) => entry.id === id);
+  if (index === -1) {
+    return res.status(404).json({ ok: false, error: "Inschrijving niet gevonden." });
+  }
+
+  const removed = list.splice(index, 1)[0];
+  writeInschrijvingen(list);
+
+  res.json({
+    ok: true,
+    message: `Inschrijving van "${removed.gezin}" verwijderd.`,
+  });
+});
+
 app.get("/api/admin/samenvatting", requireAdmin, (_req, res) => {
   const list = readInschrijvingen();
   const totaalVlees = {};
