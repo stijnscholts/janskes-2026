@@ -1,7 +1,7 @@
 {
   "name": "jankes-bbq-inschrijving",
   "version": "1.0.0",
-  "description": "Inschrijving familiebarbecue",
+  "description": "Inschrijving janskesfeest 2026",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
