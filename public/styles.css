@@ -424,7 +424,102 @@ th {
 }
 
 .success-modal__text {
+  margin: 0 0 1rem;
+  color: var(--muted);
+}
+
+.success-modal__order {
+  text-align: left;
+  margin: 0 0 1rem;
+  padding: 1rem;
+  background: #faf8f5;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.success-modal__order-title {
+  margin: 0 0 0.5rem;
+  font-size: 0.95rem;
+  color: var(--accent-dark);
+}
+
+.success-modal__order-family {
+  margin: 0 0 0.75rem;
+  font-size: 0.9rem;
+}
+
+.success-modal__order-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.success-modal__order-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  align-items: flex-start;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.85rem;
+}
+
+.success-modal__order-item:last-child {
+  border-bottom: none;
+}
+
+.success-modal__order-label {
+  flex: 1;
+  color: var(--text);
+}
+
+.success-modal__order-price {
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--accent-dark);
+}
+
+.success-modal__order-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0.75rem 0 0;
+  padding-top: 0.75rem;
+  border-top: 2px solid var(--border);
+  font-size: 0.95rem;
+}
+
+.success-modal__order-total strong {
+  font-size: 1.1rem;
+  color: var(--accent-dark);
+}
+
+.success-modal__payment {
   margin: 0 0 1.25rem;
+  padding: 0.85rem 1rem;
+  background: #fff8f0;
+  border: 1px solid #f0d4a8;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.success-modal__payment-intro {
+  margin: 0 0 0.35rem;
+  color: var(--muted);
+}
+
+.success-modal__iban {
+  margin: 0 0 0.5rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text);
+}
+
+.success-modal__reference {
+  margin: 0;
+  font-size: 0.85rem;
   color: var(--muted);
 }
 

@@ -28,7 +28,6 @@ Admin: http://localhost:3000/admin.html
    - **Start:** `npm start`
 4. Onder **Environment** voeg toe:
    - `ADMIN_SECRET` = een lang willekeurig wachtwoord (voor het organisatie-overzicht)
-5. Deploy. Je krijgt een URL zoals `https://jankes-bbq.onrender.com`.
 
 **Let op:** op de gratis Render-tier slaapt de app na inactiviteit; de eerste bezoeker kan ~30 seconden wachten.
 

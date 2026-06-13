@@ -8,6 +8,8 @@ const kinderenInput = document.getElementById("kinderen");
 const submitBtn = document.getElementById("submit-btn");
 const successModal = document.getElementById("success-modal");
 const successModalMessage = document.getElementById("success-modal-message");
+const successModalOrder = document.getElementById("success-modal-order");
+const successModalPayment = document.getElementById("success-modal-payment");
 const successModalClose = document.getElementById("success-modal-close");
 
 function showFeedback(text, type) {
@@ -21,9 +23,69 @@ function hideFeedback() {
   feedback.classList.add("hidden");
 }
 
-function showSuccessModal(message) {
+function formatEuro(amount) {
+  return new Intl.NumberFormat("nl-BE", {
+    style: "currency",
+    currency: "EUR",
+  }).format(amount);
+}
+
+function personTypeLabel(type) {
+  return type === "volwassene" ? "Volwassene" : "Kind (-12 j)";
+}
+
+function renderOrderSummary(bestelling) {
+  if (!bestelling) {
+    successModalOrder.classList.add("hidden");
+    successModalPayment.classList.add("hidden");
+    successModalOrder.innerHTML = "";
+    successModalPayment.innerHTML = "";
+    return;
+  }
+
+  const regelsHtml = bestelling.regels
+    .map((regel) => {
+      const dieet =
+        regel.dieet === "vegetarisch"
+          ? "Vegetarisch"
+          : `Vlees: ${(regel.vleesKeuzes || []).map(escapeHtml).join(", ")}`;
+      return `
+        <li class="success-modal__order-item">
+          <span class="success-modal__order-label">
+            Persoon ${regel.persoon} — ${escapeHtml(personTypeLabel(regel.type))} — ${dieet}
+          </span>
+          <span class="success-modal__order-price">${formatEuro(regel.bedrag)}</span>
+        </li>
+      `;
+    })
+    .join("");
+
+  successModalOrder.innerHTML = `
+    <h3 class="success-modal__order-title">Overzicht bestelling</h3>
+    <p class="success-modal__order-family"><strong>${escapeHtml(bestelling.gezin)}</strong></p>
+    <ul class="success-modal__order-list">${regelsHtml}</ul>
+    <p class="success-modal__order-total">
+      <span>Totaal te betalen</span>
+      <strong>${formatEuro(bestelling.totaal)}</strong>
+    </p>
+  `;
+
+  successModalPayment.innerHTML = `
+    <p class="success-modal__payment-intro">Gelieve het bedrag over te schrijven op</p>
+    <p class="success-modal__iban">${escapeHtml(bestelling.bankrekening)}</p>
+    <p class="success-modal__reference">
+      Mededeling: <strong>${escapeHtml(bestelling.mededeling)}</strong>
+    </p>
+  `;
+
+  successModalOrder.classList.remove("hidden");
+  successModalPayment.classList.remove("hidden");
+}
+
+function showSuccessModal(message, bestelling) {
   successModalMessage.textContent =
     message || "Bedankt! Je inschrijving is ontvangen.";
+  renderOrderSummary(bestelling);
   successModal.classList.remove("hidden");
   successModal.setAttribute("aria-hidden", "false");
   document.body.style.overflow = "hidden";
@@ -34,6 +96,7 @@ function hideSuccessModal() {
   successModal.classList.add("hidden");
   successModal.setAttribute("aria-hidden", "true");
   document.body.style.overflow = "";
+  renderOrderSummary(null);
 }
 
 successModalClose.addEventListener("click", hideSuccessModal);
@@ -338,7 +401,7 @@ form.addEventListener("submit", async (e) => {
       return;
     }
     hideFeedback();
-    showSuccessModal(data.message);
+    showSuccessModal(data.message, data.bestelling);
     form.reset();
     volwassenenInput.value = "2";
     kinderenInput.value = "0";

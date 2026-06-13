@@ -12,6 +12,13 @@ const MEAT_OPTIONS = [
   "Witte worst",
 ];
 
+const PRICES = {
+  volwassene: 30,
+  kind: 15,
+};
+
+const BANK_ACCOUNT = "BE92 7330 7416 5523";
+
 const DATA_DIR = path.join(__dirname, "data");
 const DATA_FILE = path.join(DATA_DIR, "inschrijvingen.json");
 
@@ -149,8 +156,31 @@ function summarizeInschrijving(entry) {
   };
 }
 
+function buildOrderSummary(body) {
+  const gezin = String(body.gezin || "").trim();
+  const lines = body.personen.map((p, i) => ({
+    persoon: i + 1,
+    type: p.type,
+    dieet: p.dieet,
+    vleesKeuzes: p.dieet === "vlees" ? [...p.vleesKeuzes] : [],
+    bedrag: PRICES[p.type] ?? 0,
+  }));
+  const totaal = lines.reduce((sum, line) => sum + line.bedrag, 0);
+  return {
+    gezin,
+    regels: lines,
+    totaal,
+    bankrekening: BANK_ACCOUNT,
+    mededeling: `Janskesfeest - Gezin: ${gezin}`,
+  };
+}
+
 app.get("/api/config", (_req, res) => {
-  res.json({ meatOptions: MEAT_OPTIONS });
+  res.json({
+    meatOptions: MEAT_OPTIONS,
+    prices: PRICES,
+    bankrekening: BANK_ACCOUNT,
+  });
 });
 
 app.post("/api/inschrijving", (req, res) => {
@@ -192,6 +222,7 @@ app.post("/api/inschrijving", (req, res) => {
     ok: true,
     message: "Bedankt! Je inschrijving is ontvangen.",
     id: entry.id,
+    bestelling: buildOrderSummary(req.body),
   });
 });
 
